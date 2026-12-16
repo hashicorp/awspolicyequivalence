@@ -1,4 +1,7 @@
-name: GoCI
+# Copyright IBM Corp. 2015, 2026
+# SPDX-License-Identifier: MPL-2.0
+
+name: ci-go
 
 on:
   push:
@@ -7,10 +10,11 @@ on:
       - 'release/**'
   pull_request:
     paths:
+      - .github/workflows/ci-go.yml
       - .golangci.yml
-      - '**/*.go'
+      - go.mod
       - go.sum
-      - main.go
+      - '**.go'
 
 permissions:
   contents: read # Needed for checkout
